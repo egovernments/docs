@@ -1,0 +1,7 @@
+# Dashboard
+
+This is the landing page of the Management Console — **DIGIT Management Studio** — which shows a live count for every major registry in the tenant: Tenants, Departments, Designations, Complaint Types, Employees, Boundaries, Complaints, Localisation Messages, Users, and Access Roles.
+
+<div align="left"><img src="../../.gitbook/assets/unknown (145).png" alt="" height="355" width="624"></div>
+
+<table><thead><tr><th width="149.6171875">Tiles</th><th>What it represents</th></tr></thead><tbody><tr><td>Tenants</td><td>Number of tenant accounts registered under your root (e.g. city/ULB accounts under ‘ke’)</td></tr><tr><td>Departments</td><td>Number of departments configured (e.g. Environment, Building &#x26; Roads)</td></tr><tr><td>Designations</td><td>Number of job titles/roles-within-department configured</td></tr><tr><td>Complaint Types</td><td>Number of complaint categories citizens can file against</td></tr><tr><td>Employees</td><td>Total staff accounts in HRMS</td></tr><tr><td>Boundaries</td><td>Total geographic area records (wards, localities, etc.)</td></tr><tr><td>Complaints</td><td>Total complaints filed on this tenant - 0 on a tenant with no citizen activity yet</td></tr><tr><td>Localization Messages</td><td>Total translated UI strings for this tenant</td></tr><tr><td>Users</td><td>Total login accounts — both employee and citizen</td></tr><tr><td>Access Roles</td><td>Total roles defined on the platform (e.g. SUPERUSER, GRO, CSR)</td></tr></tbody></table>
