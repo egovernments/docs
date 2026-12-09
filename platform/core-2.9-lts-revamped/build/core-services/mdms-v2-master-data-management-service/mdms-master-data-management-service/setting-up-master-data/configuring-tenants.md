@@ -1,0 +1,122 @@
+---
+metaLinks:
+  alternates:
+    - >-
+      https://app.gitbook.com/s/egsIWleSdyH9rMLJ8ShI/platform/core-services/mdms-v2-master-data-management-service/mdms-master-data-management-service/setting-up-master-data/configuring-tenants
+---
+
+# Configuring Tenants
+
+## Overview
+
+Tenant represents a body in a system. In the municipal system, a state and its ULBs (Urban local bodies) are tenants. ULB represents a city or a town in a state. Tenant configuration is done in MDMS.
+
+## Pre-requisites
+
+Before proceeding with the configuration, the following pre-requisites are met -
+
+* Knowledge of json and how to write a json is required.
+* Knowledge of MDMS is required.
+* User with permission to edit the git repository where MDMS data is configured.
+
+## Key Functionalities
+
+* On the login page, city name selection is required. Tenant added in MDMS shows in the city drop-down of the login page.
+* In reports or in the employee inbox page the details related to ULB are displayed from the fetched ULB data added in MDMS.
+* Modules i.e., TL, PT, MCS can be enabled based on the requirement of the tenant.
+
+## Deployment Details
+
+After adding the new tenant, the MDMS service needs to be restarted to read the newly added data.
+
+## Configuration Details
+
+Tenant is added in tenant.json.\
+In MDMS, file **tenant.json**, under the **tenant** folder holds the details of the state and ULBs to be added in that state.
+
+```
+{
+  "tenantId": "uk",  //<ReplaceWithDesiredTenantId>
+  "moduleName": "tenant",
+  "tenants": [ {
+      "code": "uk.citya", //<state.ulbname>
+      "name": "City A",  //<name of the ulb>
+      "description": "City A", //<ulb description>
+      "logoId": "https://s3.ap-south-1.amazonaws.com/uk-egov-assets/uk.citya/logo.png",  //<ulb logo path - To display ulb logo on login>
+      "imageId": null,
+      "domainUrl": "", //<ulb website url>
+      "type": "CITY",
+      "twitterUrl": null,
+      "facebookUrl": null,
+      "emailId": "complaints.citya@gmail.com",  //<ulb email id>
+      "OfficeTimings": {
+        "Mon - Sat": "10.00 AM - 5.00 PM"
+      },
+"city": {
+"name": "City A",
+"localName": null,
+"districtCode": "CITYA",
+"districtName": null,
+"regionName": null,
+"ulbGrade": "Municipal Corporation",
+"longitude": 78.0322,
+"latitude": 30.3165,
+"shapeFileLocation": null,
+"captcha": null,
+"code": "248430"
+},
+"address": "City A Municipal Coronation Address",
+"contactNumber": "91 (135) 2653572"
+}]}
+```
+
+{% hint style="info" %}
+To enable tenants the above data should be pushed in tenant.json file. Here "ULB Grade" and City "Code" are important fields. **ULB Grade** can have a set of allowed values that determines the ULB type, ([Municipal corporation (Nagar Nigam)](https://en.wikipedia.org/wiki/Municipal_Corporations_in_India), Municipality (municipal council, municipal board, municipal committee) (Nagar Parishad), etc). City "**Code**" has to be unique to each tenant. This city-specific code is used in all transactions. Not permissible to change the code. If changed we will lose the data of the previous transactions done.
+{% endhint %}
+
+{% hint style="info" %}
+Naming Convention for **Tenants Code**
+
+**“Code”:“uk.citya”** is **StateTenantId.ULBTenantName"**
+{% endhint %}
+
+{% hint style="info" %}
+**"logoId": "**[**https://s3.ap-south-1.amazonaws.com/uk-egov-assets/uk.citya/logo.png**](https://s3.ap-south-1.amazonaws.com/pb-egov-assets/pb.citya/logo.png)**",** Here the last section of the path should be "/\<tenantId>/logo.png". If we use anything else, the logo will not be displayed on the UI. **\<tenantId>** is the tenant code ie **“uk.citya”.**
+{% endhint %}
+
+Localization should be pushed for ULB grade and ULB name. The format is given below.
+
+**Localization for ULB Grade**
+
+```
+{
+     "code": "ULBGRADE_MUNICIPAL_CORPORATION",
+     "message": "MUNICIPAL CORPORATION",
+     "module": "rainmaker-common",
+     "locale": "en_IN"
+  }
+```
+
+**Localization for ULB Name**
+
+```
+{
+     "code": "TENANT_TENANTS_UK_HALDWANI",    
+     "message": "Haldwani",
+     "module": "rainmaker-tl",
+     "locale": "en_IN"
+}
+```
+
+**Format of localization code for tenant name** <**MDMS\_State\_Tenant\_Folder\_Name**>\_<**Tenants\_Fille\_Name**>\_<**Tenant\_Code**> (replace dot with underscore)
+
+Boundary data should be added for the new tenant.
+
+## Reference Docs <a href="#reference-docs" id="reference-docs"></a>
+
+### Doc Links <a href="#doc-links" id="doc-links"></a>
+
+| Description                                                                                               |
+| --------------------------------------------------------------------------------------------------------- |
+| [tenant json file](https://github.com/egovernments/ukd-mdms-data/blob/master/data/uk/tenant/tenants.json) |
+| [MDMS Configuration](../)                                                                                 |
