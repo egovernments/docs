@@ -1,0 +1,18 @@
+- tag: visitor-product-manager
+  label: Visitor:Product Manager
+- tag: visitor-implementation-manager
+  label: Visitor:Implementation-manager
+- tag: visitor-developer
+  label: Visitor:Developer
+- tag: visitor-devops
+  label: Visitor:DevOps
+- tag: visitor-decision-maker
+  label: Visitor:Decision Maker
+- tag: content-troubleshooting
+  label: Content:Troubleshooting
+- tag: content-howto
+  label: Content:HowTo
+- tag: content-faq
+  label: Content:FAQ
+- tag: content-concept
+  label: Content:Concept
