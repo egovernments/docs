@@ -1,0 +1,5 @@
+# Dashboard
+
+This is the landing page of the Management Console, "DIGIT Complaint Management Studio". Below the Workspace links, it shows a live count for each major registry. Click a tile to open that list. Tiles you do not have access to are hidden.
+
+<table><thead><tr><th width="219.921875">Tile</th><th>What it represents</th></tr></thead><tbody><tr><td>Tenants</td><td>Accounts under your root (e.g. city accounts under 'Kenya')</td></tr><tr><td>Departments</td><td>Departments configured (e.g. Environment, Building &#x26; Roads)</td></tr><tr><td>Designations</td><td>Job titles configured</td></tr><tr><td>Complaint Categories</td><td>Complaint sub-types citizens can file against</td></tr><tr><td>Employees</td><td>Staff/Employee records </td></tr><tr><td>Boundaries</td><td>Geographic area records (wards, localities, etc.)</td></tr><tr><td>Complaints</td><td>Complaints filed on this account</td></tr><tr><td>Localization Messages</td><td>Translated UI strings for this account</td></tr><tr><td>Users</td><td>Login accounts</td></tr><tr><td>Access Roles</td><td>Roles defined on the platform (e.g. SUPERUSER, GRO, CSR)</td></tr></tbody></table>
