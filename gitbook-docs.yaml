@@ -1,0 +1,294 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: DIGIT - Docs
+  structure:
+    - type: section
+      key: section-10
+      title: DIGIT Knowledge Base
+      path: knowledge-base
+      description: ""
+      default: true
+      children:
+        - type: space
+          key: space-12
+          title: Knowledge Base
+          path: knowledge-base
+          default: true
+          content:
+            directory: ./knowledge-base
+        - type: space
+          key: space-23
+          title: Knowledge Base
+          path: knowledge-base-revamp
+          draft: true
+          content:
+            directory: ./knowledge-base/knowledge-base-revamp
+    - type: section-group
+      key: section-group-5
+      title: Urban Local Governance
+      children:
+        - type: section
+          key: section-1
+          title: Local Governance
+          path: local-governance
+          description: Solution that catalyses digital transformation across towns and cities
+          children:
+            - type: space
+              key: space-1
+              title: LG-v2.9
+              path: v2.9-1
+              default: true
+              content:
+                directory: ./local-governance/v2.9-1
+            - type: space
+              key: space-13
+              title: LG-v2.8
+              path: v2.8
+              content:
+                directory: ./local-governance/v2.8
+            - type: space
+              key: space-14
+              title: LG-v2.7
+              path: v2.7
+              content:
+                directory: ./local-governance/v2.7
+        - type: section
+          key: section-11
+          title: Complaints-Management
+          path: complaints-management
+          description: A standardised solution offered on the DIGIT platform to register and redress citizen grievances.
+          children:
+            - type: space
+              key: space-16
+              title: Complaints-Management v2.10
+              path: complaints-resolution-v2.10
+              content:
+                directory: ./complaints-management/complaints-resolution-v2.10
+            - type: space
+              key: space-20
+              title: Complaints-Management v2.11
+              path: complaints-management-v2.11
+              content:
+                directory: ./complaints-management/complaints-management-v2.11
+            - type: space
+              key: space-24
+              title: Complaint-Management v2.12
+              path: cms-v2.11
+              content:
+                directory: ./complaints-management/cms-v2.11
+            - type: space
+              key: space-26
+              title: Complaint-Management-v2.20
+              path: copy-of-complaints-management-complaint-management
+              default: true
+              content:
+                directory: ./complaints-management/copy-of-complaints-management-complaint-management
+    - type: section-group
+      key: section-group-4
+      title: DIGIT Platform
+      children:
+        - type: section
+          key: section-3
+          title: Platform
+          path: platform
+          description: An open-source, scalable, interoperable platform for responsive public service delivery and good governance
+          children:
+            - type: space
+              key: space-21
+              title: Core-2.9-LTS
+              path: core-2.9-lts
+              draft: true
+              content:
+                directory: ./platform/core-2.9-lts
+            - type: space
+              key: space-22
+              title: Core-2.9-LTS-Revamped
+              path: core-2.9-lts-revamped
+              default: true
+              content:
+                directory: ./platform/core-2.9-lts-revamped
+            - type: space
+              key: space-27
+              title: DIGIT 3.0
+              path: digit3.0
+              draft: true
+              content:
+                directory: ./platform/copy-of-core-2.9-lts-revamped
+        - type: section
+          key: section-4
+          title: Sandbox
+          path: sandbox
+          description: A self-service platform to rapidly try out, build, test, and deploy scalable solutions
+          children:
+            - type: space
+              key: space-4
+              title: DIGIT-Sandbox
+              path: digit-sandbox
+              default: true
+              content:
+                directory: ./sandbox/digit-sandbox
+        - type: section
+          key: section-12
+          title: "DIGIT User Interface "
+          path: digit-ui
+          description: set of guiding principles, patterns, components and best practices developed for the DIGIT platform
+          children:
+            - type: space
+              key: space-18
+              title: "DIGIT User Interface "
+              path: digit-ui-framework-v1.0
+              default: true
+              content:
+                directory: ./digit-ui/digit-ui-framework-v1.0
+        - type: section
+          key: section-13
+          title: DIGIT-Specifications
+          path: specs
+          description: Standards and specifications for building secure, agile, interoperable, and manageable solutions on DIGIT
+          children:
+            - type: space
+              key: space-29
+              title: DIGIT-Specifications
+              path: digit-specifications
+              default: true
+              content:
+                directory: ./digit-specifications
+    - type: section-group
+      key: section-group-1
+      title: Public Health
+      children:
+        - type: section
+          key: section-2
+          title: Health
+          path: health
+          description: Help countries achieve Health SDGs by building digital public goods that strengthen public health
+          children:
+            - type: space
+              key: space-2
+              title: PH-v1.5
+              path: v1.5
+              content:
+                directory: ./health/v1.5
+            - type: space
+              key: space-3
+              title: PH-v1.6
+              path: v1.6
+              content:
+                directory: ./health/v1.6
+            - type: space
+              key: space-15
+              title: v-1.7
+              path: ph-v1.7
+              content:
+                directory: ./health/ph-v1.7
+            - type: space
+              key: space-17
+              title: v1.8
+              path: ph-v1.8
+              content:
+                directory: ./health/ph-v1.8
+            - type: space
+              key: space-19
+              title: v2.0
+              path: v2.0
+              content:
+                directory: ./health/v2.0
+            - type: space
+              key: space-25
+              title: V2.1
+              path: v2.1
+              default: true
+              content:
+                directory: ./health/v2.1
+            - type: space
+              key: space-28
+              title: V2.2
+              path: v2.2
+              draft: true
+              content:
+                directory: ./health/copy-of-health-v2.1
+    - type: section-group
+      key: section-group-3
+      title: Water-Sanitation
+      children:
+        - type: section
+          key: section-8
+          title: Water-Sanitation
+          path: sanitation
+          description: Ensure zero untreated waste by catalysing open digital ecosystems
+          children:
+            - type: space
+              key: space-10
+              title: WS-v1.4
+              path: v1.4
+              default: true
+              content:
+                directory: ./sanitation/v1.4
+        - type: section
+          key: section-9
+          title: NalJalSeva
+          path: naljalseva
+          description: Enables gram panchayat water committee to collect & manage revenue and expenditure
+          children:
+            - type: space
+              key: space-11
+              title: NalJalSeva
+              path: naljalseva
+              default: true
+              content:
+                directory: ./naljalseva
+    - type: section-group
+      key: section-group-2
+      title: Public Finance
+      children:
+        - type: section
+          key: section-5
+          title: Public Finance
+          path: public-finance
+          description: Enhance fiscal transparency, improved accountability and effective resource allocation
+          children:
+            - type: space
+              key: space-5
+              title: PFM-v2.4
+              path: v2.4
+              default: true
+              content:
+                directory: ./public-finance/v2.4
+            - type: space
+              key: space-8
+              title: PFM-v2.3
+              path: v2.3
+              content:
+                directory: ./public-finance/v2.3
+        - type: section
+          key: section-6
+          title: Works
+          path: works
+          description: Streamlining civil works project management
+          children:
+            - type: space
+              key: space-6
+              title: Works v1.1
+              path: works-v1.1
+              default: true
+              content:
+                directory: ./works/works-v1.1
+            - type: space
+              key: space-9
+              title: Works v1.0
+              path: works-v1.0
+              content:
+                directory: ./works/works-v1.0
+        - type: section
+          key: section-7
+          title: mGramSeva
+          path: mgramseva
+          description: Enables rural local bodies to manage revenue and expenditures
+          children:
+            - type: space
+              key: space-7
+              title: v1.2
+              path: v1.2
+              default: true
+              content:
+                directory: ./mgramseva/v1.2
