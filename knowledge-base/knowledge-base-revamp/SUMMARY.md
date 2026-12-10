@@ -1,7 +1,6 @@
 # Table of contents
 
-* [🙂 Welcome Aboard!](README.md)
-* [Page 1](page-1.md)
+* [DIGIT Knowledge Base](README.md)
 * [Use Cases](use-cases.md)
 * [Glossary](glossary.md)
 * [DIGIT Solutions Support](digit-solutions-support.md)
