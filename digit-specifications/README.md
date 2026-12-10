@@ -15,10 +15,7 @@ The site offers -
 
 ## Scope&#x20;
 
-The site describes the DIGIT technology specification in the context to -
+The site describes the DIGIT technology specification in the context of -
 
-* [Common Service Specs](common-service-specifications/)
-* [Domain Service Specs](domain-service-specifications/)
-
-
-
+* [Common Service Specification](common-service-specifications/)[s](common-service-specifications/)
+* [Domain Service Specifications](domain-service-specifications/)
