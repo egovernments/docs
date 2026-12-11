@@ -10,43 +10,47 @@ icon: burst-new
 
 ## Release Summary
 
-HCM v2.2 takes vaccination **beyond the front door**. Until now,  we were not able to configure campaigns happening outside the household. With this release, the same round can also reach children where people gather or pass through — schools, markets, bus stations, border crossings — and every place added is remembered for the next campaign in the same area.
+HCM v2.2 hardens the platform for security, improves campaign setup for administrators working in multiple languages, and extends the campaign template and data model for new field scenarios. It covers Health Campaign Services, the DIGIT core services and DIGIT Works.
 
-Three big shifts define this release:
+DIGIT Works v2.2 additionally allows a health programme to:
 
-* **One campaign round, more than one way to deliver.** A Polio campaign can now run House-to-House and Outside Household delivery together, each with its own app screens, rules and resources. This is called **Group Vaccination**.
-* **Places outside the home are planned, not patched in later.** Schools, bus stations and other "sites" are added in the microplan sheet during setup, or by field workers in the app during the campaign — and they flow both ways between the two.
-* **Field workers can fill gaps on the ground.** Workers can add a village that is missing from the official list, and duplicate beneficiary IDs are stopped at the point of saving.
-
-The release also improves the campaign setup screens, makes the console easier to use with a keyboard or screen reader, and tightens platform security.
+* **Pay workers correctly when attendance is corrected.** A worker whose attendance is set to zero and later restored is paid again at their saved rate, not 0.
+* **Review bills where nobody attended.** The bill Excel now shows wage columns even when every worker had 0 days, so reviewers can restore days and amounts.
+* **Trust the amounts on a bill.** On a bill-detail update, invalid, missing or out-of-range worker rates, and a worker total with no payable line items behind it, are rejected instead of being saved silently.
+* **Build and publish from one place.** A central DIGIT-DevOps Code Build with a Trivy security gate is added next to the existing build pipeline. The shared library publishes through a dedicated Publish Library workflow.
 
 ## Highlights
 
 With this release, a health programme can:
 
-* **Vaccinate outside the household.** Workers vaccinate children at transit posts and community places using a single "Outside Household Vaccination" card in the app.
-* **Plan sites in advance.** Administrators list schools, markets, bus stations and similar places directly in the microplan sheet — no more adding them by hand after the microplan is created.
-* **Reuse sites across campaigns.** Permanent sites (such as a school) added in one campaign — from the sheet or from the app — are offered again in the next campaign in the same area.
-* **Add missing villages in the field.** Authorised workers can add a settlement that is missing from the boundary list and work in it like any other village.
-* **Trust beneficiary IDs.** Five fixes stop two people from ever receiving the same beneficiary ID.
-* **Record children vaccinated elsewhere.** A revisit can mark a child as already vaccinated somewhere else, so they are not counted as missed.
-* **Copy Polio campaigns faster.** A copied Polio campaign keeps its delivery rules, and the console tells you exactly what is left to fix.
-* **Work in any language.** Microplan dropdowns show values in the user's own language, and campaign drafts no longer fail when the language is switched midway.
+* **Operate with a tighter security baseline.** Security fixes across Health Campaign Services, DIGIT core and DIGIT Works; generated campaign passwords are now 12 characters long and crypto-random.
+* **Work in the user's own language.** Fixed-choice dropdowns in the campaign Excel show localised values, and a file generated in one locale can be uploaded after the user switches locale (templates generated in v2.2 or later).
+* **Create Outside Household places and Transit posts from the campaign template.** No more adding bus stations, schools and transit posts by hand. Permanent sites, including those added from the mobile app, are offered again (as Inactive) in the next campaign in the same boundary.
+* **Clone campaigns more reliably.** A cloned campaign gets the source campaign's app configuration in the same order and keeps its screen text.
+* **Plan vaccination and settlement scenarios more accurately.** A new task status, `VACCINATED_ELSEWHERE`, and a new user action, `NEW_SETTLEMENT`.
+* **Pay workers correctly when attendance is corrected.** A worker whose attendance is set to zero and later restored is paid again at their saved rate, not 0.
+* **Review bills where nobody attended.** The bill Excel shows wage columns even when every worker had 0 days.
+* **Trust the amounts on a bill.** Invalid, missing or out-of-range worker rates, and totals with no payable line items are rejected instead of saved silently.
+* **Search faster.** A project search over about 1M projects drops from 1.6 s to 0.08 ms per query.
+* **Build and publish from one place.** A central DIGIT-DevOps Code Build with a Trivy security gate sits next to the existing build pipeline.
+
+### New Services
+
+<table><thead><tr><th width="167.11328125">Component</th><th>What it does</th><th>How it's switched on</th></tr></thead><tbody><tr><td>Inbox service (<code>core-services/inbox</code>)</td><td>New inbox service added to the repository</td><td>Ships with the repository; builds on Java 17</td></tr><tr><td>Central Code Build and Trivy gate (DIGIT-DevOps)</td><td>Builds with options from <code>build/build-config.yml</code>; on <code>TRIVY_SCAN_BRANCHES</code> (default <code>master</code>) blocks on critical Trivy findings and publishes results to a per-service security dashboard (GitHub Pages must be enabled)</td><td>Needs the repository secrets and variables listed under "What you need to do"; the existing Build Pipeline remains available</td></tr><tr><td>Publish Library workflow (DIGIT-DevOps)</td><td>Publishes <code>works-services-common</code> to Nexus through the reusable DIGIT-DevOps engine</td><td>Needs the same secrets and variables; each release needs a new version number</td></tr></tbody></table>
 
 ## New Features
 
-**1. Outside Household vaccination**
+#### For campaign administrators
 
-Many children are not at home when a vaccination team calls. Outside Household lets a Polio campaign reach them where they are. There are two kinds of places, called **sites**:
-
-* **Outside Household Places** — places where people gather, such as a school, market, health post or community centre. These are usually **permanent**, so they are offered again in later campaigns.
-* **Transit Posts** — places people pass through, such as a bus station, border crossing, checkpoint or ferry terminal. These are usually **temporary**, used for one campaign only.
-
-Each site in a campaign is either **Active** (used in this campaign) or **Inactive** (kept on record, but not used this time).
-
-Sites can be added in two places, and they move between them:
-
-<table><thead><tr><th width="180.1796875"></th><th>Microplan sheet (before the campaign)</th><th>HCM app (during the campaign)</th></tr></thead><tbody><tr><td>Who adds sites</td><td>Campaign administrator</td><td>Field worker</td></tr><tr><td>When</td><td>During campaign setup, or when editing a campaign</td><td>During the campaign, even without network</td></tr><tr><td>What happens next</td><td>Active sites appear in the field workers' app</td><td>The site is sent to the server and linked to the campaign once online</td></tr><tr><td>In the next campaign</td><td>Permanent sites are listed again, marked Inactive</td><td>Same as the microplan sheet</td></tr></tbody></table>
+* **Localised dropdowns in the campaign Excel.** Fixed-choice dropdown values (facility status and type, user roles, employment type, Active/Inactive) are shown in the user's locale. Values fall back to English until the localisation keys `<COLUMN_KEY>_<VALUE>` are seeded for that locale.
+* **Locale-safe campaign uploads.** The locale is stored in the generated Excel file, so a file generated in one locale can be uploaded after the user switches locale. Files generated before v2.2 still use the locale of the upload request.
+* **Outside Household places and Transit posts in the campaign template.** Outside Household and Transit entries are created from the `HCM_ADMIN_CONSOLE_OUTSIDE_HOUSEHOLD_LIST` sheet of the unified campaign template when the campaign is created or edited. Permanent sites are offered again, as Inactive, in the next campaign that covers the same boundaries.
+* **Outside Household campaign types set in MDMS.** A campaign type offers Outside Household when its `HCM-PROJECT-TYPES.projectTypes` record lists `OUTSIDEHOUSEHOLD` in `deliveryMethods`, the same list the console uses for delivery strategies. The sheet also needs at least one active `HCM.OUTSIDE_HOUSEHOLD_TYPES` record.
+* **Campaign clone copies the app configuration in order.** Editor pages and flow lists are copied oldest first, and the template adds any module the clone still lacks. A row that MDMS still refuses after retries is logged and skipped.
+* **Cloned campaigns keep their screen text.** If the template step fails (for example on an MDMS error), the source campaign's localisation is still copied.
+* **Stronger campaign user passwords.** Generated passwords are now 12-character, crypto-random and free of look-alike characters (0/O, 1/l/I), replacing the predictable `aXyz@123` pattern.
+* **HRMS bulk create reports errors per row.** Employee create returns row-level errors instead of failing the whole batch.
+* **Input rules tightened.** Mobile numbers must be 8 to 11 digits. Facility, site and boundary names can no longer contain special characters.
 
 **2. Group Vaccination — more than one delivery strategy per round**
 
