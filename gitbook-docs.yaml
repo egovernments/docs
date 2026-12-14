@@ -197,13 +197,13 @@ site:
               key: space-25
               title: V2.1
               path: v2.1
-              default: true
               content:
                 directory: ./health/v2.1
             - type: space
               key: space-28
               title: V2.2
               path: v2.2
+              default: true
               content:
                 directory: ./health/copy-of-health-v2.1
     - type: section-group
