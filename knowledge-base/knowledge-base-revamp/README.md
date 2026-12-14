@@ -37,7 +37,11 @@ Find guides, concepts, specifications and answers for evaluating, deploying, bui
 
 ## What is DIGIT?
 
-DIGIT, short for Digital Infrastructure for Governance and Inclusive Transformation, is an open-source platform that helps governments deliver public services digitally. It gives agencies ready-made, reusable building blocks for login, workflows, payments and more, so they can launch citizen-facing services without rebuilding shared infrastructure each time.
+**D**igital **I**nfrastructure for **G**overnance and **I**nclusive **T**ransformation (DIGIT) is an open-source, scalable, interoperable platform for responsive public service delivery and good governance. It enables government agencies to digitise public service delivery, providing unified interfaces that allow citizens, front-line employees, and administrators to exchange information seamlessly and securely. DIGIT is an open-source platform built for scale. DIGIT is multi-tenant and enables the digital transformation of multiple government agencies at speed and scale through a shared infrastructure.
+
+<figure><img src=".gitbook/assets/image.png" alt=""><figcaption></figcaption></figure>
+
+The DIGIT platform is developed using sound architectural principles to enable multiple government agencies to deliver public services in an inclusive, accessible way to all citizens and businesses at scale and speed. DIGIT provides a shared infrastructure comprising shared data registries and common services such as authentication, authorisation, workflow, notification, and payments, enabling agencies to develop and deliver services in a secure, scalable, and cost-effective manner.
 
 [Read the full overview →](https://docs.digit.org/platform)
 
