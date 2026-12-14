@@ -204,7 +204,6 @@ site:
               key: space-28
               title: V2.2
               path: v2.2
-              draft: true
               content:
                 directory: ./health/copy-of-health-v2.1
     - type: section-group
