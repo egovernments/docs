@@ -6,6 +6,7 @@
   * [Migration Guide](release-notes/migration-guide.md)
   * [Service Build Updates](release-notes/service-build-updates.md)
   * [Performance & Benchmarking](release-notes/performance-and-benchmarking.md)
+  * [HCM Functional Release Notes](release-notes/hcm-functional-release-notes.md)
   * [Health Frontend Release Notes](release-notes/health-frontend-release-notes.md)
   * [Health Payments UI Release Notes](release-notes/health-payments-ui-release-notes.md)
   * [Health HRMS Release Notes](release-notes/health-hrms-release-notes.md)

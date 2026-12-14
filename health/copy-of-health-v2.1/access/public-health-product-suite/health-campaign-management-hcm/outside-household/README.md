@@ -7,7 +7,7 @@ icon: burst-new
 
 ## Overview
 
-This manual explains how to set up and run polio vaccination outside households in HCM: at transit posts such as bus stations and border crossings, and at outside-household places such as schools and markets. It also covers starting a campaign from a campaign template, and adding a village that is missing from the boundary list.
+This manual explains how to set up and run polio vaccination outside households in HCM: at transit posts such as bus stations and border crossings, and at outside household places such as schools and markets. It also covers starting a campaign from a campaign template, and adding a village that is missing from the boundary list.
 
 The manual is organised by role. Go straight to the section for your role.
 
