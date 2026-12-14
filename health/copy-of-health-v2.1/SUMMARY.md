@@ -6,6 +6,12 @@
   * [Migration Guide](release-notes/migration-guide.md)
   * [Service Build Updates](release-notes/service-build-updates.md)
   * [Performance & Benchmarking](release-notes/performance-and-benchmarking.md)
+  * [Health Frontend Release Notes](release-notes/health-frontend-release-notes.md)
+  * [Health Payments UI Release Notes](release-notes/health-payments-ui-release-notes.md)
+  * [Health HRMS Release Notes](release-notes/health-hrms-release-notes.md)
+  * [Complaint Management UI Release Notes](release-notes/complaint-management-ui-release-notes.md)
+  * [Health DSS Release Notes](release-notes/health-dss-release-notes.md)
+  * [Campaign Manager Release Notes](release-notes/campaign-manager-release-notes.md)
   * [Release History](release-notes/release-history.md)
   * [Release Checklist](release-notes/release-checklist.md)
 
