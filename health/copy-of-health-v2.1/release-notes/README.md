@@ -10,7 +10,7 @@ icon: burst-new
 
 ## Release Summary
 
-HCM v2.2 hardens the platform for security, improves campaign setup for administrators working in multiple languages, and extends the campaign template and data model for new field scenarios. It covers Health Campaign Services and DIGIT Works (attendance, muster-roll, expense, health-expense-calculator and the shared build changes).
+HCM v2.2 hardens the platform for security, improves campaign setup for administrators working in multiple languages, and extends the campaign template and data model for new field scenarios. This release adds a new feature where campaigns now include outside household delivery. It covers Health Campaign Services and DIGIT Works (attendance, muster-roll, expense, health-expense-calculator and the shared build changes).
 
 #### At a glance
 
