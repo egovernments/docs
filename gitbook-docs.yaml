@@ -184,17 +184,11 @@ site:
               content:
                 directory: ./health/v2.0
             - type: space
-              key: space-2
-              title: PH-v1.5
-              path: v1.5
+              key: space-17
+              title: v1.8
+              path: ph-v1.8
               content:
-                directory: ./health/v1.5
-            - type: space
-              key: space-3
-              title: PH-v1.6
-              path: v1.6
-              content:
-                directory: ./health/v1.6
+                directory: ./health/ph-v1.8
             - type: space
               key: space-15
               title: v-1.7
@@ -202,11 +196,17 @@ site:
               content:
                 directory: ./health/ph-v1.7
             - type: space
-              key: space-17
-              title: v1.8
-              path: ph-v1.8
+              key: space-3
+              title: PH-v1.6
+              path: v1.6
               content:
-                directory: ./health/ph-v1.8
+                directory: ./health/v1.6
+            - type: space
+              key: space-2
+              title: PH-v1.5
+              path: v1.5
+              content:
+                directory: ./health/v1.5
     - type: section-group
       key: section-group-3
       title: Water-Sanitation
