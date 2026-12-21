@@ -67,6 +67,12 @@ site:
               content:
                 directory: ./complaints-management/copy-of-complaints-management-complaint-management
             - type: space
+              key: space-24
+              title: CMS v2.12
+              path: cms-v2.11
+              content:
+                directory: ./complaints-management/cms-v2.11
+            - type: space
               key: space-16
               title: CMS v2.10
               path: cms-v2.10
@@ -78,12 +84,6 @@ site:
               path: complaints-management-v2.11
               content:
                 directory: ./complaints-management/complaints-management-v2.11
-            - type: space
-              key: space-24
-              title: CMS v2.12
-              path: cms-v2.11
-              content:
-                directory: ./complaints-management/cms-v2.11
     - type: section-group
       key: section-group-4
       title: DIGIT Platform
