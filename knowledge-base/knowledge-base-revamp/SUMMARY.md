@@ -2,6 +2,8 @@
 
 * [DIGIT Knowledge Base](README.md)
 * [Use Cases](use-cases.md)
+* [Security Advisory](security-advisory/README.md)
+  * [Technical Security Advisory for DIGIT Implementation Partners](security-advisory/technical-security-advisory-for-digit-implementation-partners.md)
 * [Glossary](glossary.md)
 * [DIGIT Solutions Support](digit-solutions-support.md)
 * [FAQs](faqs/README.md)
