@@ -166,44 +166,44 @@ site:
           children:
             - type: space
               key: space-28
-              title: V2.2
+              title: HCM v2.2
               path: v2.2
               default: true
               content:
                 directory: ./health/copy-of-health-v2.1
             - type: space
               key: space-25
-              title: V2.1
+              title: HCM v2.1
               path: v2.1
               content:
                 directory: ./health/v2.1
             - type: space
               key: space-19
-              title: v2.0
+              title: HCM v2.0
               path: v2.0
               content:
                 directory: ./health/v2.0
             - type: space
               key: space-17
-              title: v1.8
-              path: ph-v1.8
+              title: HCM v1.8
+              path: v1.8
               content:
                 directory: ./health/ph-v1.8
             - type: space
               key: space-15
-              title: v-1.7
+              title: HCM v-1.7
               path: ph-v1.7
               content:
                 directory: ./health/ph-v1.7
             - type: space
               key: space-3
-              title: PH-v1.6
+              title: HCM v1.6
               path: v1.6
               content:
                 directory: ./health/v1.6
             - type: space
               key: space-2
-              title: PH-v1.5
+              title: HCM v1.5
               path: v1.5
               content:
                 directory: ./health/v1.5
