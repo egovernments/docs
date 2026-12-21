@@ -165,6 +165,10 @@
 
 ## 🚀 Implementations
 
+```yaml
+hidden: true
+```
+
 * [Mozambique](implementations/mozambique/README.md)
   * [LLIN Overview](implementations/mozambique/llin-overview.md)
   * [Customisation](implementations/mozambique/customisation.md)
