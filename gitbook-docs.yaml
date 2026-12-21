@@ -61,8 +61,8 @@ site:
           children:
             - type: space
               key: space-16
-              title: Complaints-Management v2.10
-              path: complaints-resolution-v2.10
+              title: CMS v2.10
+              path: cms-v2.10
               content:
                 directory: ./complaints-management/complaints-resolution-v2.10
             - type: space
