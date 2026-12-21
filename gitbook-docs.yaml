@@ -61,7 +61,7 @@ site:
           children:
             - type: space
               key: space-26
-              title: CMS-v2.20
+              title: CMS v2.20
               path: cms-v2.20
               default: true
               content:
@@ -73,17 +73,17 @@ site:
               content:
                 directory: ./complaints-management/cms-v2.11
             - type: space
-              key: space-16
-              title: CMS v2.10
-              path: cms-v2.10
-              content:
-                directory: ./complaints-management/complaints-resolution-v2.10
-            - type: space
               key: space-20
               title: CMS v2.11
               path: complaints-management-v2.11
               content:
                 directory: ./complaints-management/complaints-management-v2.11
+            - type: space
+              key: space-16
+              title: CMS v2.10
+              path: cms-v2.10
+              content:
+                directory: ./complaints-management/complaints-resolution-v2.10
     - type: section-group
       key: section-group-4
       title: DIGIT Platform
@@ -165,6 +165,19 @@ site:
           description: Help countries achieve Health SDGs by building digital public goods that strengthen public health
           children:
             - type: space
+              key: space-28
+              title: V2.2
+              path: v2.2
+              default: true
+              content:
+                directory: ./health/copy-of-health-v2.1
+            - type: space
+              key: space-25
+              title: V2.1
+              path: v2.1
+              content:
+                directory: ./health/v2.1
+            - type: space
               key: space-2
               title: PH-v1.5
               path: v1.5
@@ -194,19 +207,6 @@ site:
               path: v2.0
               content:
                 directory: ./health/v2.0
-            - type: space
-              key: space-25
-              title: V2.1
-              path: v2.1
-              content:
-                directory: ./health/v2.1
-            - type: space
-              key: space-28
-              title: V2.2
-              path: v2.2
-              default: true
-              content:
-                directory: ./health/copy-of-health-v2.1
     - type: section-group
       key: section-group-3
       title: Water-Sanitation
