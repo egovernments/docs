@@ -20,7 +20,6 @@ site:
           key: space-23
           title: Knowledge Base
           path: knowledge-base-revamp
-          draft: true
           content:
             directory: ./knowledge-base/knowledge-base-revamp
     - type: section-group
