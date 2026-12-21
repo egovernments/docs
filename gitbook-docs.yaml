@@ -60,6 +60,13 @@ site:
           description: A standardised solution offered on the DIGIT platform to register and redress citizen grievances.
           children:
             - type: space
+              key: space-26
+              title: CMS-v2.20
+              path: cms-v2.20
+              default: true
+              content:
+                directory: ./complaints-management/copy-of-complaints-management-complaint-management
+            - type: space
               key: space-16
               title: CMS v2.10
               path: cms-v2.10
@@ -73,17 +80,10 @@ site:
                 directory: ./complaints-management/complaints-management-v2.11
             - type: space
               key: space-24
-              title: Complaint-Management v2.12
+              title: CMS v2.12
               path: cms-v2.11
               content:
                 directory: ./complaints-management/cms-v2.11
-            - type: space
-              key: space-26
-              title: CMS-v2.20
-              path: cms-v2.20
-              default: true
-              content:
-                directory: ./complaints-management/copy-of-complaints-management-complaint-management
     - type: section-group
       key: section-group-4
       title: DIGIT Platform
