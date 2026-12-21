@@ -13,6 +13,7 @@ site:
           key: space-12
           title: Knowledge Base
           path: knowledge-base
+          hidden: true
           draft: true
           content:
             directory: ./knowledge-base
