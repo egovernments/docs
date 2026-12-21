@@ -67,7 +67,7 @@ site:
                 directory: ./complaints-management/complaints-resolution-v2.10
             - type: space
               key: space-20
-              title: Complaints-Management v2.11
+              title: CMS v2.11
               path: complaints-management-v2.11
               content:
                 directory: ./complaints-management/complaints-management-v2.11
@@ -79,8 +79,8 @@ site:
                 directory: ./complaints-management/cms-v2.11
             - type: space
               key: space-26
-              title: Complaint-Management-v2.20
-              path: copy-of-complaints-management-complaint-management
+              title: CMS-v2.20
+              path: cms-v2.20
               default: true
               content:
                 directory: ./complaints-management/copy-of-complaints-management-complaint-management
