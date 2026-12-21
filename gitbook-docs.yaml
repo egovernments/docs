@@ -192,7 +192,7 @@ site:
             - type: space
               key: space-15
               title: HCM v-1.7
-              path: ph-v1.7
+              path: v1.7
               content:
                 directory: ./health/ph-v1.7
             - type: space
