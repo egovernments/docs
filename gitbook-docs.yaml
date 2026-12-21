@@ -178,6 +178,12 @@ site:
               content:
                 directory: ./health/v2.1
             - type: space
+              key: space-19
+              title: v2.0
+              path: v2.0
+              content:
+                directory: ./health/v2.0
+            - type: space
               key: space-2
               title: PH-v1.5
               path: v1.5
@@ -201,12 +207,6 @@ site:
               path: ph-v1.8
               content:
                 directory: ./health/ph-v1.8
-            - type: space
-              key: space-19
-              title: v2.0
-              path: v2.0
-              content:
-                directory: ./health/v2.0
     - type: section-group
       key: section-group-3
       title: Water-Sanitation
