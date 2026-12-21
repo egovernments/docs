@@ -14,6 +14,7 @@ site:
           title: Knowledge Base
           path: knowledge-base
           default: true
+          draft: true
           content:
             directory: ./knowledge-base
         - type: space
