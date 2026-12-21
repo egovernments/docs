@@ -138,4 +138,4 @@
 * [Source Code](https://github.com/egovernments/Digit-Core/tree/master/)
 * [DIGIT Support Solutions](https://docs.digit.org/digit-solutions-support)
 * [Discussion Board](https://github.com/egovernments/TechCouncil/discussions)
-* [Academy](https://academy.digit.org)
+* [Academy](https://academy.egov.org.in/)

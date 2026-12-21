@@ -10,7 +10,7 @@ description: >-
 
 This page outlines the key architectural and platform-level enhancements in DIGIT 3.0 compared with DIGIT 2.9. The improvements focus on security, scalability, interoperability, portability and developer productivity, while reducing operational complexity and vendor lock-in. It is for platform owners, architects and implementation partners planning a move from DIGIT 2.9, and for anyone who wants a summary of how DIGIT 3.0 differs.
 
-### Core design philosophy
+## Core Design Philosophy
 
 DIGIT 3.0 is built around:
 
@@ -24,7 +24,7 @@ DIGIT 3.0 is built around:
 
 ## Architectural Principles
 
-#### Building block architecture
+### Building Block Architecture
 
 The platform follows a building block approach, where each service:
 
@@ -40,11 +40,11 @@ Benefits:
 
 Services can also be combined into **bundles** that run several services in one Java Virtual Machine (JVM) without changing their code or APIs. See [Deployment Shapes](../design/architecture/deployment-shapes.md).
 
-#### Pragmatic microservices approach
+### Pragmatic Microservices Approach
 
 DIGIT 3.0 avoids taking the microservices philosophy to extremes. Related functionality is grouped logically to reduce unnecessary network overhead.
 
-For example, billing and payments are grouped together instead of being split into multiple services. In DIGIT 2.9, demands and bills lived in billing-service and payments in collection-services. In DIGIT 3.0, the **billing** service holds demands, bills and payments. Payment gateway integrations stay in **pg-service**, and apportioning of payments across tax heads is in **apportion**.
+For example, billing and payments are grouped instead of being split into multiple services. In DIGIT 2.9, demands and bills lived in billing-service and payments in collection-services. In DIGIT 3.0, the **billing** service holds demands, bills and payments. Payment gateway integrations stay in **pg-service**, and apportioning of payments across tax heads is in **apportion**.
 
 Benefits:
 
@@ -53,7 +53,7 @@ Benefits:
 * Improved system performance
 * Simplified service orchestration
 
-#### High-performance runtime
+### High-Performance Runtime
 
 All DIGIT 3.0 core services are implemented in **Java 25 on Spring Boot 4.0**. In DIGIT 2.9, services ran on Java 17 and Spring Boot 3.x, and some older services ran on Java 8. Earlier DIGIT 3.0 releases had core services written in Go. Release 3.0.3 moved them to Java 25 and Spring Boot 4.0.
 
@@ -70,7 +70,7 @@ Outcomes:
 * Efficient resource utilisation
 * Improved scalability
 
-#### Cost efficiency
+### Cost Efficiency
 
 Measured results for DIGIT 3.0:
 
@@ -91,7 +91,7 @@ Impact:
 
 ## Key Enhancements
 
-#### Codebase optimisation
+### Codebase Optimisation
 
 * Reduced the platform codebase significantly by adopting open-source solutions wherever feasible
 * Eliminated redundant custom implementations
@@ -107,7 +107,7 @@ DIGIT 2.9 services replaced by open-source components:
 | egov-persister, egov-indexer                   | Direct writes to each service's own PostgreSQL tables, plus Kafka events |
 | audit-service                                  | cdc-audit (change data capture with Debezium, signed with Vault)         |
 
-#### Authentication and interoperability
+### Authentication & Interoperability
 
 * Implemented OpenID Connect (OIDC) support through Keycloak
 * Each tenant gets its own Keycloak realm, with its own users, roles, clients and authorisation policies
@@ -118,7 +118,7 @@ DIGIT 2.9 services replaced by open-source components:
 
 In DIGIT 2.9, the gateway called egov-user and egov-accesscontrol on every request. In DIGIT 3.0, the gateway validates the Keycloak token and checks the caller's roles against Keycloak authorisation policies. See [Security & Identity](../design/architecture/security-and-identity.md).
 
-#### API gateway modernisation
+### API Gateway Modernisation
 
 * Migrated to the Kong API gateway (built on OpenResty)
 * Benefits:
@@ -136,7 +136,7 @@ DIGIT 3.0 adds five custom Kong plugins:
 
 See [API Gateway (Kong)](../design/services/kong-api-gateway.md).
 
-#### Secrets and encryption management
+### Secrets & Encryption Management
 
 * Integrated HashiCorp Vault for secure key management
 * Addresses a previous security gap:
@@ -148,7 +148,7 @@ See [API Gateway (Kong)](../design/services/kong-api-gateway.md).
 
 Personal data such as mobile numbers and identity numbers is encrypted through Vault's Transit engine. A keyed hash (blind index) allows exact-match search without decrypting. Vault also signs audit records. See [PII Encryption (Vault)](../deploy/configure-digit/personal-identifier-information-pii-encryption-vault.md).
 
-#### File storage portability
+### File Storage Portability
 
 * Migrated to MinIO for object storage. The file store uses the MinIO client, which works with self-hosted MinIO and with any S3-compatible store.
 * Benefits:
@@ -157,7 +157,7 @@ Personal data such as mobile numbers and identity numbers is encrypted through V
   * Supports hybrid and on-premises deployments
 * New in the file store: pre-signed upload and download URLs, and document categories that set allowed formats and size limits per document type.
 
-#### Messaging and queue infrastructure
+### Messaging & Queue Infrastructure
 
 * The queue system is optional and pluggable
 * Supported options:
@@ -168,7 +168,7 @@ Personal data such as mobile numbers and identity numbers is encrypted through V
 
 After a record is created or updated, each service publishes an event, using a separate topic for create and for update events. Topic names are configurable.
 
-#### Database scalability
+### Database Scalability
 
 * Introduced PgBouncer for connection pooling
 * Benefits:
@@ -178,7 +178,7 @@ After a record is created or updated, each service publishes an event, using a s
 
 All schema changes go through Flyway migrations. Each service ships a separate migration image alongside its application image.
 
-#### Observability and monitoring
+### Observability & Monitoring
 
 * Unified monitoring across:
   * logs (structured JSON)
@@ -191,7 +191,7 @@ All schema changes go through Flyway migrations. Each service ships a separate m
 
 The shared tracer library provides correlation IDs, metrics and trace export for every service. The local stack includes Prometheus, Loki and Promtail configuration.
 
-#### Tenant simplification model
+### Tenant Simplification Model
 
 * Removed the sub-tenant architecture. DIGIT 2.9 used a state and city hierarchy (for example `pb.amritsar`). DIGIT 3.0 uses flat tenant codes (for example `MYTENANT`).
 * Enforced hard data isolation per tenant:
@@ -205,7 +205,7 @@ The shared tracer library provides correlation IDs, metrics and trace export for
 
 See [Multi-Tenancy](../design/architecture/multi-tenancy.md).
 
-#### API standardisation and simplification
+### API Standardisation & Simplification
 
 * APIs redesigned to be REST-compliant
 * Achieved Level 2 of the Richardson Maturity Model
@@ -217,7 +217,7 @@ See [Multi-Tenancy](../design/architecture/multi-tenancy.md).
 
 <table><thead><tr><th width="169.00390625">Area</th><th width="283.51171875">DIGIT 2.9</th><th>DIGIT 3.0</th></tr></thead><tbody><tr><td>Route shape</td><td><code>/&#x3C;service>/v1/_create</code>, <code>/_search</code>, <code>/_update</code>, nearly all POST</td><td><code>/&#x3C;service>/v3/&#x3C;resource></code> with GET, POST, PUT, PATCH and DELETE</td></tr><tr><td>Request context</td><td><code>RequestInfo</code> object in the request body</td><td><code>X-Tenant-ID</code> and <code>X-User-ID</code> headers, set by the gateway</td></tr><tr><td>Response</td><td><code>ResponseInfo</code> wrapper in the body</td><td>The resource itself</td></tr><tr><td>Errors</td><td><code>ErrorRes</code> envelope with <code>ResponseInfo</code> and <code>Errors</code></td><td>A plain array of <code>{code, message, description, params}</code></td></tr><tr><td>Pagination</td><td><code>pageSize</code> and <code>pageNumber</code></td><td><code>limit</code> and <code>offset</code></td></tr><tr><td>Service-to-service</td><td>Same as external</td><td>Also a <code>/v3/canonical/...</code> variant of most APIs, which carries the tenant and user in a <code>requestMetadata</code> body</td></tr></tbody></table>
 
-#### Extensibility via hooks
+### Extensibility via Hooks
 
 * Introduced hooks and a pluggable architecture
 * Allows:
@@ -227,7 +227,7 @@ See [Multi-Tenancy](../design/architecture/multi-tenancy.md).
   * the registry calls configured webhooks and callbacks when records change, and accepts validation plugins
   * the notify service loads delivery providers (SMS, email, WhatsApp, push) as plugins
 
-#### Generic registry framework
+### Generic Registry Framework
 
 * Built a schema-driven generic registry
 * Capabilities:
@@ -240,7 +240,9 @@ See [Multi-Tenancy](../design/architecture/multi-tenancy.md).
 
 A product team defines a JSON Schema, and the registry creates its storage and exposes create, search, update, delete and verify APIs for it. See [Registry](../design/services/registry.md).
 
-#### Configuration management (GitHub-based configuration removed)
+### Configuration Management
+
+GitHub-based configuration removed
 
 * All platform configuration is exposed through APIs
 * Enables:
@@ -259,7 +261,7 @@ In DIGIT 2.9, master data, persister and indexer configuration was read from Git
 * registry schemas
 * OTP and URL shortener settings
 
-#### Standardised headers
+### Standardised Headers
 
 * Introduced standardised headers for:
   * authentication tokens (`Authorization: Bearer <token>`)
@@ -270,7 +272,7 @@ In DIGIT 2.9, master data, persister and indexer configuration was read from Git
   * consistency across services
   * easier debugging and integration
 
-#### Performance optimisation (caching)
+### Performance Optimisation (caching)
 
 * Implemented caching for non-transactional data, using Redis
 * Cached data includes boundaries, localisation messages, master data and short URLs
@@ -280,7 +282,7 @@ In DIGIT 2.9, master data, persister and indexer configuration was read from Git
   * reduced database load
   * improved user experience
 
-### Service Changes&#x20;
+## Service Changes&#x20;
 
 | DIGIT 2.9 service                             | DIGIT 3.0 service               | Main change                                                                                                                                    |
 | --------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -300,7 +302,9 @@ In DIGIT 2.9, master data, persister and indexer configuration was read from Git
 | egov-hrms                                     | employee                        | Each employee is linked to a Keycloak user and an individual record; jurisdictions are checked against boundaries                              |
 | audit-service                                 | cdc-audit                       | Tamper-evident audit trail from database change data capture                                                                                   |
 
-New in DIGIT 3.0: account, individual, registry, notify, apportion, template-config and cdc-audit. For what each service does, see [Services](../design/services/).
+{% hint style="info" %}
+**New in DIGIT 3.0:** account, individual, registry, notify, apportion, template-config and cdc-audit. For what each service does, see [Services](../design/services/).
+{% endhint %}
 
 ## Build, Deployment & Testing
 
@@ -328,7 +332,8 @@ Tenant onboarding is automated. Creating a tenant creates its Keycloak realm and
 
 DIGIT 2.9 relied on unit tests in each service and had no end-to-end or load test suite in the core repository.
 
-### Upgrading from DIGIT 2.9
+{% hint style="info" %}
+### Upgrade from DIGIT 2.9
 
 DIGIT 3.0 APIs are not compatible with DIGIT 2.9 clients. An upgrade involves:
 
@@ -338,6 +343,7 @@ DIGIT 3.0 APIs are not compatible with DIGIT 2.9 clients. An upgrade involves:
 4. **Configuration:** load master data, workflows, ID templates, localisation messages, notification templates and billing configuration through the DIGIT 3.0 APIs or the [DIGIT CLI](../deploy/configure-digit/digit-cli.md).
 5. **Persister and indexer configuration:** move this logic into service code. Each service writes its own tables and publishes events.
 6. **Personal data:** re-encrypt it with Vault.
+{% endhint %}
 
 ## Impact Summary&#x20;
 
