@@ -22,7 +22,7 @@
       * [Survey Release Notes](urban/release-notes/product-release-notes/survey-release-notes.md)
       * [Product Specific Pages Release Notes](urban/release-notes/product-release-notes/product-specific-pages-release-notes.md)
 
-## Access
+## <i class="fa-servicestack">:servicestack:</i> Access
 
 * [Understanding Local Governance](access/understanding-local-governance.md)
 * [Value Proposition](access/value-proposition.md)
@@ -431,7 +431,7 @@
       * [User Roles](access/local-governance-stack/hrms/hrms-data/user-roles.md)
       * [System Users](access/local-governance-stack/hrms/hrms-data/system-users.md)
 
-## Design
+## <i class="fa-screwdriver-wrench">:screwdriver-wrench:</i> Design
 
 * [Architecture](design/architecture/README.md)
   * [Specifications](https://specs.digit.org/)
@@ -439,7 +439,7 @@
 * [Security](design/security/README.md)
   * [Security Guidelines](design/security/security-guidelines-handbook.md)
 
-## Deploy
+## <i class="fa-gear">:gear:</i> Deploy
 
 * [Implementation Plan](deploy/implementation-plan.md)
 * [Installation](deploy/installation.md)
@@ -546,11 +546,11 @@
   * [eGov Enablement Support](deploy/operational-support/egov-enablement-support-for-digit.md)
   * [Partner Program Guide](https://egov.org.in/partners/)
 
-## Community
+## <i class="fa-people-group">:people-group:</i> Community
 
 * [DIGIT Solutions Support](https://docs.digit.org/digit-solutions-support)
 * [Source Code](https://github.com/egovernments/DIGIT-OSS)
-* [DIGIT Sandbox](https://sandbox.digit.org/)
+* [DIGIT Sandbox](https://docs.digit.org/sandbox)
 * [Partner Toolkit](community/partner-toolkit/README.md)
   * [Infra Calculator](community/partner-toolkit/infra-calculator.md)
   * [Resource Calculator](community/partner-toolkit/resource-calculator.md)
